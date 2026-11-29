@@ -403,7 +403,7 @@
         <button class="btn grow" type="button" id="demoBtn">🎲 טען נתוני הדגמה</button>
         <button class="btn btn-danger grow" type="button" id="resetBtn">🗑️ מחק את כל הנתונים</button>
       </div>
-      <p class="hint">הנתונים נשמרים בדפדפן שלך (localStorage) — קופה נפרדת לכל פרופיל. מחיקת נתוני הדפדפן תמחק את הקופות, לכן כדאי לשמור קישור שיתוף כגיבוי, או לחבר סנכרון Firebase בכרטיס למטה כדי שהקופות יישמרו גם בענן.</p>
+      <p class="hint">הנתונים נשמרים בדפדפן שלך (localStorage) — קופה נפרדת לכל פרופיל. מחיקת נתוני הדפדפן תמחק את הקופות, לכן כדאי לשמור קישור שיתוף כגיבוי, או לחבר סנכרון בכרטיס למטה כדי שהקופות יישמרו גם בענן.</p>
     </section>
 
     <!-- PROFILES -->
@@ -424,12 +424,11 @@
     </section>
 
     <section class="card">
-      <h2>☁️ סנכרון Firebase</h2>
-      <p class="card-sub">נרשמים עם מייל וסיסמה והקופות נשמרות בענן — כך הן עוברות בין מכשירים ולא תלויות בדפדפן אחד. הסנכרון חינמי (תוכנית Spark) ולא דורש כרטיס אשראי.</p>
+      <h2>☁️ סנכרון</h2>
+      <p class="card-sub">נרשמים עם מייל וסיסמה והקופות נשמרות בענן — כך הן עוברות בין מכשירים ולא תלויות בדפדפן אחד. הסנכרון חינמי ולא דורש כרטיס אשראי.</p>
       <div id="fbStatus" style="margin:12px 0"></div>
       <div id="fbSetupHint" hidden>
-        <p class="hint">כדי להפעיל את הסנכרון צריך פרויקט Firebase (חינם, בלי כרטיס אשראי):</p>
-        <p class="hint">1. יוצרים פרויקט ב־<b>Firebase Console</b>.<br/>2. מפעילים <b>Authentication → Email/Password</b>.<br/>3. יוצרים <b>Firestore Database</b> במצב Production ומגדירים את חוקי הגישה (ראו README).<br/>4. רושמים אפליקציית Web ומדביקים את פרטי התצורה במשתנה <b>FIREBASE_CONFIG</b> בראש הקובץ index.html ומעלים שוב לגיטהאב.</p>
+        <p class="hint">כדי להפעיל את הסנכרון צריך להגדיר את פרטי הענן (חינם, בלי כרטיס אשראי) — ההוראות המלאות ב־README של הפרויקט.</p>
       </div>
       <div id="fbAuthForm">
         <label for="fbEmail">דוא״ל</label>
@@ -447,17 +446,17 @@
         </div>
         <p id="fbAuthMsg" class="hint" style="margin-top:10px" hidden></p>
       </div>
-      <p class="hint">הנתונים נשמרים במסמך פרטי משלך ב־Firestore — רק החשבון המחובר יכול לקרוא ולכתוב אותו. בלי חיבור, הכל נשמר בדפדפן כרגיל.</p>
+      <p class="hint">הנתונים נשמרים בענן בחשבון פרטי משלך — רק החשבון המחובר יכול לקרוא ולכתוב אותם. בלי חיבור, הכל נשמר בדפדפן כרגיל.</p>
     </section>
   </section>
 
-  <p class="footer">קופת חיסכון לילדים — גרסה עצמאית. הנתונים שלך, בדפדפן שלך.<br/>אפשר גם לסנכרן בין מכשירים עם מייל וסיסמה (Firebase, חינם) — לא חובה.</p>
+  <p class="footer">קופת חיסכון לילדים — גרסה עצמאית. הנתונים שלך, בדפדפן שלך.<br/>אפשר גם לסנכרן בין מכשירים עם מייל וסיסמה — לא חובה.</p>
 </main>
 
 <!-- SETUP -->
 <main class="wrap setup" id="setup" hidden>
   <h1>🐷 ברוכים הבאים לקופה!</h1>
-  <p>קופת חיסכון לילדים — יתרה, היסטוריה, דמי כיס, משימות, יעד חיסכון וכסף דמיוני. אפשר לפתוח קופה לכל ילד, והכל נשמר בדפדפן שלך — ואפשר גם לחבר סנכרון Firebase בהגדרות כדי שהקופות יעברו בין מכשירים.</p>
+  <p>קופת חיסכון לילדים — יתרה, היסטוריה, דמי כיס, משימות, יעד חיסכון וכסף דמיוני. אפשר לפתוח קופה לכל ילד, והכל נשמר בדפדפן שלך — ואפשר גם לחבר סנכרון בהגדרות כדי שהקופות יעברו בין מכשירים.</p>
   <form id="setupForm" class="card" style="margin-top:18px">
     <label for="setupName">שם הילד/ה</label>
     <input id="setupName" type="text" placeholder="למשל: דני" required/>
@@ -474,7 +473,7 @@
 /* ============================================================
    קופת חיסכון לילדים — גרסה עצמאית (standalone)
    - כל הנתונים ב-localStorage של הדפדפן כברירת מחדל; סנכרון אופציונלי
-     עם מייל וסיסמה (Firebase, תוכנית Spark החינמית)
+     עם מייל וסיסמה (סנכרון חינמי בענן)
    - סכומים נשמרים באגורות (מספרים שלמים) כדי להימנע משגיאות עיגול
    - שיתוף לצפייה: הנתונים מקודדים בקישור (?v=...) כצילום־מצב
    ============================================================ */
@@ -482,12 +481,10 @@
 var LS_KEY = "piggyBank.v1";
 var PROFILES_KEY = "piggyBank.profiles.v1";
 
-/* ---------- Firebase sync (אופציונלי) ----------
-   כדי להפעיל: יוצרים פרויקט Firebase, מפעילים Authentication עם
-   Email/Password, יוצרים Firestore Database, רושמים אפליקציית Web,
-   ומדביקים את פרטי התצורה כאן במקום מחרוזות ה־PASTE_YOUR_* למטה.
-   חובה: הפרויקט נשאר בתוכנית החינמית Spark בלבד — בלי חשבון חיוב
-   ובלי שדרוג ל־Blaze. אם המכסה החינמית נגמרת הסנכרון פשוט מפסיק
+/* ---------- Cloud sync (אופציונלי) ----------
+   כדי להפעיל: מגדירים את פרטי הענן כאן במקום מחרוזות ה־PASTE_YOUR_*
+   למטה (ההוראות המלאות ב־README). חובה: בלי חשבון חיוב ובלי שדרוג
+   לתוכנית בתשלום — אם המכסה החינמית נגמרת הסנכרון פשוט מפסיק
    והאפליקציה ממשיכה לעבוד לוקאלית כרגיל.
    בלי תצורה האפליקציה עובדת כרגיל לגמרי עם localStorage בלבד.
    אין כאן שום מפתח אמיתי — צריך ליצור פרויקט בחשבון שלכם.
@@ -502,11 +499,11 @@ var FIREBASE_CONFIG = {
   appId: "1:466083374600:web:4590c79b538f2d2be3d3bd"
 };
 var FIREBASE_SDK_VERSION = "10.12.2";
-/* App Check (reCAPTCHA v3) site key — public identifier, like the apiKey.
-   Empty = App Check not activated yet. Filled in once the key is created in
-   the Firebase console; enforcement is turned on only AFTER this code is live
+/* Bot-protection site key — public identifier, like the apiKey.
+   Empty = protection not activated yet. Filled in once the key is created in
+   the cloud console; enforcement is turned on only AFTER this code is live
    and verified, otherwise sign-in would break. */
-var APP_CHECK_SITE_KEY = "6LdICTcuAAAAANAXNmQu9Y7Uwh6oOJEu-ze4Kx0M"; // reCAPTCHA Enterprise site key (public) — app registered in Firebase App Check under Fraud Defense. NOTE: the first key (6LfEHTcu...) was a classic v3 key whose tokens Enterprise rejected; this Enterprise key replaced it 2026-11-28 18:56.
+var APP_CHECK_SITE_KEY = "6LdICTcuAAAAANAXNmQu9Y7Uwh6oOJEu-ze4Kx0M"; // Bot-protection site key (public). NOTE: the first key (6LfEHTcu...) was a classic v3 key whose tokens were rejected; this key replaced it 2026-11-28 18:56.
 var PROFILE_EMOJIS = ["🐷","🦁","🐶","🐱","🦄","🐸","🚀","⚽","🎨","🦊"];
 
 /* ---------- catalogs (generic, no personal data) ---------- */
@@ -812,13 +809,13 @@ function processDueSavings(st, today){
   return paid;
 }
 
-/* ---------- Firebase sync (optional, needs FIREBASE_CONFIG) ----------
-   One Firestore document per user at users/{uid}, holding the whole
+/* ---------- Cloud sync (optional, needs config) ----------
+   One cloud document per user at users/{uid}, holding the whole
    profiles store plus updatedAt. Local-first: localStorage is the source
    of truth; on sign-in the newer copy wins (by updatedAt, 5s skew
    tolerance); on every local change the doc is uploaded (debounced 2s).
-   Auth state persists across loads (Firebase default LOCAL persistence).
-   SPARK PLAN ONLY: no billing account, no Blaze upgrade, ever. If the
+   Auth state persists across loads (default LOCAL persistence).
+   FREE PLAN ONLY: no billing account, no paid upgrade, ever. If the
    free quota runs out, sync just stops (status "quota") — local data is
    never lost and the app keeps working locally. */
 var fb = { app:null, auth:null, db:null, user:null, email:"", status:"off", lastSync:null,
@@ -835,7 +832,7 @@ function firebaseConfigured(){
   return true;
 }
 function fbStatusText(){
-  if(!firebaseConfigured()) return { tone:"amber", html:"<b>הסנכרון לא הוגדר עדיין.</b> צריך להגדיר Firebase — ראו את ההסבר למטה. בינתיים הכל נשמר בדפדפן כרגיל." };
+  if(!firebaseConfigured()) return { tone:"amber", html:"<b>הסנכרון לא הוגדר עדיין.</b> ראו את ההסבר למטה. בינתיים הכל נשמר בדפדפן כרגיל." };
   if(fb.status==="connecting") return { tone:"teal", html:"⏳ מתחבר…" };
   if(fb.status==="syncing") return { tone:"teal", html:"🔄 מסנכרן…" };
   if(fb.status==="ok") return { tone:"teal", html:"✅ <b>מחובר ומסונכרן</b>" + (fb.email ? " (" + escapeHtml(fb.email) + ")" : "") + (fb.lastSync ? " • סונכרן לאחרונה: " + fb.lastSync.toLocaleTimeString("he-IL", {hour:"2-digit", minute:"2-digit"}) : "") };
@@ -891,7 +888,7 @@ function fbAuthErrorText(e){
     "auth/too-many-requests": "יותר מדי ניסיונות — נסו שוב מאוחר יותר.",
     "auth/network-request-failed": "בעיית רשת — בדקו את החיבור ונסו שוב.",
     "auth/user-disabled": "החשבון הזה מושבת.",
-    "auth/operation-not-allowed": "התחברות במייל וסיסמה לא מופעלת בפרויקט Firebase."
+    "auth/operation-not-allowed": "התחברות במייל וסיסמה לא מופעלת."
   };
   if(map[code]) return map[code];
   if(code === "resource-exhausted" || /quota/i.test(code)) return "המכסה החינמית הסתיימה — הסנכרון לא זמין כרגע.";
@@ -958,7 +955,7 @@ function fbEnsureInit(){
     if(!ok){ fb.sdkFailed = true; return false; }
     try{
       fb.app = firebase.initializeApp(FIREBASE_CONFIG);
-      /* App Check: activate before any Auth/Firestore call, only when a site
+      /* Bot protection: activate before any Auth/cloud call, only when a site
          key is configured. Without a key this is skipped and nothing changes. */
       try{
         if(APP_CHECK_SITE_KEY && firebase.appCheck){
@@ -1075,7 +1072,7 @@ function fbSignUp(){
   if(vals.password.length < 6){ fbShowAuthMsg("הסיסמה חייבת להיות לפחות 6 תווים."); return Promise.resolve(false); }
   fbSetStatus("connecting");
   return fbEnsureInit().then(function(ok){
-    if(!ok){ fbSetStatus(fb.sdkLoadFailed ? "network" : "error"); fbShowAuthMsg("לא ניתן להתחבר ל־Firebase כרגע — בדקו את החיבור לאינטרנט."); return false; }
+    if(!ok){ fbSetStatus(fb.sdkLoadFailed ? "network" : "error"); fbShowAuthMsg("לא ניתן להתחבר לסנכרון כרגע — בדקו את החיבור לאינטרנט."); return false; }
     return fb.auth.createUserWithEmailAndPassword(vals.email, vals.password).then(function(){
       return true; // onAuthStateChanged handles the sync + status
     }).catch(function(e){
@@ -1093,7 +1090,7 @@ function fbSignIn(){
   if(!vals.password){ fbShowAuthMsg("הכניסו סיסמה."); return Promise.resolve(false); }
   fbSetStatus("connecting");
   return fbEnsureInit().then(function(ok){
-    if(!ok){ fbSetStatus(fb.sdkLoadFailed ? "network" : "error"); fbShowAuthMsg("לא ניתן להתחבר ל־Firebase כרגע — בדקו את החיבור לאינטרנט."); return false; }
+    if(!ok){ fbSetStatus(fb.sdkLoadFailed ? "network" : "error"); fbShowAuthMsg("לא ניתן להתחבר לסנכרון כרגע — בדקו את החיבור לאינטרנט."); return false; }
     return fb.auth.signInWithEmailAndPassword(vals.email, vals.password).then(function(){
       return true; // onAuthStateChanged handles the sync + status
     }).catch(function(e){
@@ -1116,7 +1113,7 @@ function fbResetPassword(){
   var email = fbAuthFormValues().email;
   if(!email){ fbShowAuthMsg("הכניסו כתובת מייל כדי לשלוח קישור לאיפוס סיסמה."); return Promise.resolve(false); }
   return fbEnsureInit().then(function(ok){
-    if(!ok){ fbShowAuthMsg("לא ניתן להתחבר ל־Firebase כרגע — בדקו את החיבור לאינטרנט."); return false; }
+    if(!ok){ fbShowAuthMsg("לא ניתן להתחבר לסנכרון כרגע — בדקו את החיבור לאינטרנט."); return false; }
     return fb.auth.sendPasswordResetEmail(email).then(function(){
       fbShowAuthMsg("נשלח קישור לאיפוס סיסמה ל־" + email + ".");
       return true;
