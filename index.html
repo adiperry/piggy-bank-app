@@ -1906,7 +1906,7 @@ function bootOwner(){
   store.profiles.forEach(function(p){ processDueForProfile(p, today); }); // dues run for ALL profiles, not just the active one
   if(JSON.stringify(store)!==before) saveStoreLocal();
   showApp(); showView("home"); renderAll();
-  firebaseInit(); // if configured, restores the Firebase session and syncs
+  firebaseInit(); // if configured, restores the cloud session and syncs
 }
 document.addEventListener("DOMContentLoaded", boot);
 
